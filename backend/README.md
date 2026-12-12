@@ -3,6 +3,18 @@
 Spring Boot backend for the health application. Requires JDK 21 or newer and
 Maven. Weight endpoints are read-only; Garmin sync is explicitly enabled.
 
+## Building
+
+Until the libraries are available as configured Maven dependencies, install
+them locally in dependency order. From the `health/backend` directory, run:
+
+```shell
+mvn -f ../../java-libraries/nestedbuilder/pom.xml install
+mvn -f ../../client-http/pom.xml install
+mvn -f ../../client-garmin/pom.xml install
+mvn verify
+```
+
 ## Weight data access
 
 `WeightService` provides lookup by `sample_pk`, the latest
@@ -82,7 +94,7 @@ API). Keep the backup until you have verified it and the migration. With
 `HEALTH_DB_URL` set to the existing database in `mode=rw`, run from this folder:
 
 ```powershell
-mvn spring-boot:run "-Dstart-class=jbc.health.sync.SyncSchemaMigrationApplication"
+mvn spring-boot:run "-Dstart-class=io.github.jeremybcook.health.sync.SyncSchemaMigrationApplication"
 ```
 
 Migration `001_sync_metadata` records its version in `schema_migrations`, adds
@@ -99,8 +111,8 @@ in `GARMIN_PERSONAL_API_KEY` (never put it in source or command arguments).
 From the backend folder, preview the sync, then explicitly import when ready:
 
 ```powershell
-mvn spring-boot:run "-Dstart-class=jbc.health.sync.GarminWeightSyncApplication" "-Dspring-boot.run.arguments=--dry-run"
-mvn spring-boot:run "-Dstart-class=jbc.health.sync.GarminWeightSyncApplication" "-Dspring-boot.run.arguments=--import"
+mvn spring-boot:run "-Dstart-class=io.github.jeremybcook.health.sync.GarminWeightSyncApplication" "-Dspring-boot.run.arguments=--dry-run"
+mvn spring-boot:run "-Dstart-class=io.github.jeremybcook.health.sync.GarminWeightSyncApplication" "-Dspring-boot.run.arguments=--import"
 ```
 
 The job requests `/weight/range` with `includeAll=true` in consecutive 30-day

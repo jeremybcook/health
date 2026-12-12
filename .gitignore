@@ -1,0 +1,26 @@
+# Local health data and backups
+/data/
+/backup/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Maven build output
+target/
+*.class
+
+# Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
