@@ -2,34 +2,23 @@
 
 Health is a local-first weight dashboard. The React frontend reads weight history from a Spring Boot backend, which stores data in SQLite and can sync with Garmin.
 
-## System Context
+## Weight Data Flow
 
-<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
 flowchart TD
-    ContextUser(("You"))
-    HealthSystem["Health"]
-    GarminConnect["Garmin Connect"]
+    accTitle: Health weight data flow
+    accDescr: The dashboard reads weights from SQLite through the weight API. An optional sync fetches Garmin weights, validates them, and stores new records in SQLite.
+    Dashboard["React dashboard"]
+    WeightAPI["Spring Boot weight API"]
+    Sync["Spring Boot sync"]
+    Database[("SQLite database")]
+    Garmin["Garmin Connect API"]
 
-    ContextUser -->|"views weight history"| HealthSystem
-    HealthSystem -->|"syncs weights"| GarminConnect
+    Dashboard -->|"requests weight history"| WeightAPI
+    WeightAPI -->|"reads measurements"| Database
+    Dashboard -->|"starts sync and checks status"| Sync
+    Sync -->|"fetches weights"| Garmin
+    Sync -->|"validates and stores new measurements"| Database
 ```
 
-## Containers
-
-<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
-```mermaid
-flowchart TD
-    ContainerUser(("You"))
-    subgraph HealthBoundary["Health"]
-        ReactApp["React app"]
-        HealthBackend["Spring Boot backend"]
-        HealthDatabase[("SQLite file")]
-    end
-    ExternalGarmin["Garmin Connect API"]
-
-    ContainerUser -->|"uses"| ReactApp
-    ReactApp -->|"HTTP"| HealthBackend
-    HealthBackend -->|"reads and writes"| HealthDatabase
-    HealthBackend -->|"optional weight sync"| ExternalGarmin
-```
+Sync is optional and can also be started from the command line.
