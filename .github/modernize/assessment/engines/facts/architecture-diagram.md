@@ -7,18 +7,25 @@ Health is a local-first weight dashboard. The React frontend reads weight histor
 ```mermaid
 flowchart TD
     accTitle: Health weight data flow
-    accDescr: The dashboard reads weights from SQLite through the weight API. An optional sync fetches Garmin weights, validates them, and stores new records in SQLite.
+    accDescr: The dashboard reads weights through the backend. Optional Garmin sync saves weights through the same service and repository. A separate local import loads an export directly into SQLite.
     Dashboard["React dashboard"]
-    WeightAPI["Spring Boot weight API"]
-    Sync["Spring Boot sync"]
+    subgraph Backend["Spring Boot backend"]
+        WeightAPI["Weight API"]
+        Sync["Garmin sync"]
+        DataAccess["Weight service and repository"]
+    end
     Database[("SQLite database")]
     Garmin["Garmin Connect API"]
+    Export["Garmin JSON export"]
 
     Dashboard -->|"requests weight history"| WeightAPI
-    WeightAPI -->|"reads measurements"| Database
+    WeightAPI -->|"reads weights"| DataAccess
     Dashboard -->|"starts sync and checks status"| Sync
     Sync -->|"fetches weights"| Garmin
-    Sync -->|"validates and stores new measurements"| Database
+    Sync -->|"imports validated weights"| DataAccess
+    DataAccess -->|"reads and writes"| Database
+    Export -->|"local initial import"| Database
 ```
 
-Sync is optional and can also be started from the command line.
+Sync is optional and can also be started from the command line. The separate
+initial export import writes directly to an existing, empty weights table.
