@@ -5,15 +5,38 @@ Maven. Weight endpoints are read-only; Garmin sync is explicitly enabled.
 
 ## Building
 
-Until the libraries are available as configured Maven dependencies, install
-them locally in dependency order. From the `health/backend` directory, run:
+The Garmin client and its dependencies are downloaded from GitHub Packages;
+building and installing the libraries locally is not required. GitHub Packages
+requires authentication even for public packages. Set the
+`GITHUB_PACKAGES_TOKEN` environment variable to a GitHub personal access token
+(classic) with `read:packages` access, and configure Maven 3.10 or newer in
+`~/.m2/settings.xml` with a server for each repository:
+
+```xml
+<settings xmlns="http://maven.apache.org/SETTINGS/1.3.0">
+  <servers>
+    <server>
+      <id>github-client-garmin</id>
+      <username>YOUR_GITHUB_USERNAME</username>
+      <password>${env.GITHUB_PACKAGES_TOKEN}</password>
+      <repositoryOrigins>
+        <repositoryOrigin>https://maven.pkg.github.com</repositoryOrigin>
+      </repositoryOrigins>
+    </server>
+    <!-- Repeat the server entry for github-client-http and github-java-libraries. -->
+  </servers>
+</settings>
+```
+
+Merge these entries into existing settings rather than replacing them, and do
+not put the token itself in the file. From the `health/backend` directory:
 
 ```shell
-mvn -f ../../java-libraries/nestedbuilder/pom.xml install
-mvn -f ../../client-http/pom.xml install
-mvn -f ../../client-garmin/pom.xml install
 mvn verify
 ```
+
+GitHub Actions also builds and tests the backend on Java 21 and 25 for pushes
+and pull requests to `main`. It does not publish or deploy the application.
 
 ## Weight data access
 
@@ -103,10 +126,9 @@ rerun safely. It does not create an initial weights schema.
 
 ### Credentials and command-line sync
 
-Install the local `nestedbuilder`, `client-http`, and `client-garmin` Maven
-projects before building this backend; reinstall the Garmin client after changing
-its source. Set `HEALTH_DB_URL` as above and provide the Garmin personal API key
-in `GARMIN_PERSONAL_API_KEY` (never put it in source or command arguments).
+Build the backend as described above. Set `HEALTH_DB_URL` as above and provide
+the Garmin personal API key in `GARMIN_PERSONAL_API_KEY` (never put it in
+source or command arguments).
 
 From the backend folder, preview the sync, then explicitly import when ready:
 

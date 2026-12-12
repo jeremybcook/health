@@ -16,6 +16,29 @@
     <java.version>21</java.version>
     <start-class>io.github.jeremybcook.health.HealthApplication</start-class>
   </properties>
+  <repositories>
+    <repository>
+      <id>github-client-garmin</id>
+      <url>https://maven.pkg.github.com/jeremybcook/client-garmin</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <repository>
+      <id>github-client-http</id>
+      <url>https://maven.pkg.github.com/jeremybcook/client-http</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <repository>
+      <id>github-java-libraries</id>
+      <url>https://maven.pkg.github.com/jeremybcook/java-libraries</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
   <dependencies>
     <dependency>
       <groupId>io.github.jeremybcook</groupId>
