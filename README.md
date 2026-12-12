@@ -10,7 +10,7 @@ See the [backend guide](backend/README.md) and [frontend guide](frontend/README.
 
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
-flowchart LR
+flowchart TD
     ContextUser(("You"))
     HealthSystem["Health"]
     GarminConnect["Garmin Connect"]
@@ -23,7 +23,7 @@ flowchart LR
 
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], arrows are -->|"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
-flowchart LR
+flowchart TD
     ContainerUser(("You"))
     subgraph HealthBoundary["Health"]
         ReactApp["React app"]
