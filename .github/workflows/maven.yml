@@ -27,6 +27,9 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: maven
           cache-dependency-path: backend/pom.xml
+      - name: Test demo database generator
+        if: matrix.java == '21'
+        run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
       - name: Build and test backend
         run: mvn --batch-mode --no-transfer-progress --settings .github/maven-settings.xml -f backend/pom.xml verify
         env:

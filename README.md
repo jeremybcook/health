@@ -8,6 +8,8 @@ Local-first weight dashboard. The React frontend reads weight history from a Spr
 - Switch between pounds and kilograms; the dashboard remembers your choice.
 - Optionally sync new measurements from Garmin and see the last successful sync.
 
+![Health dashboard with fictional demo data](docs/images/health-dashboard.png)
+
 ## Technology
 
 React, TypeScript, Vite, Java, Spring Boot, and SQLite.
@@ -17,6 +19,9 @@ React, TypeScript, Vite, Java, Spring Boot, and SQLite.
 The project requires JDK 21 or newer, Maven, Node.js 22.12 or newer, npm, and an existing SQLite database with a weights table. Backend dependencies are hosted on GitHub Packages and require authentication. See the [backend guide](backend/README.md) and [frontend guide](frontend/README.md) for setup and run instructions.
 
 Garmin sync is disabled by default and requires an API key and a database migration. The backend binds to loopback by default; it has no application login and should not be exposed to a network without additional security.
+
+For screenshots and demos, generate a separate database of fictional data as
+described in the [backend guide](backend/README.md#fictional-demo-database).
 
 ## Checks
 
