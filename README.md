@@ -2,7 +2,28 @@
 
 Local-first weight dashboard. The React frontend reads weight history from a Spring Boot backend, which stores data in SQLite and can sync with Garmin.
 
-See the [backend guide](backend/README.md) and [frontend guide](frontend/README.md) for setup.
+## Features
+
+- View the latest measurement and filter, sort, and chart weight history.
+- Switch between pounds and kilograms; the dashboard remembers your choice.
+- Optionally sync new measurements from Garmin and see the last successful sync.
+
+## Technology
+
+React, TypeScript, Vite, Java, Spring Boot, and SQLite.
+
+## Getting started
+
+The project requires JDK 21 or newer, Maven, Node.js 22.12 or newer, npm, and an existing SQLite database with a weights table. Backend dependencies are hosted on GitHub Packages and require authentication. See the [backend guide](backend/README.md) and [frontend guide](frontend/README.md) for setup and run instructions.
+
+Garmin sync is disabled by default and requires an API key and a database migration. The backend binds to loopback by default; it has no application login and should not be exposed to a network without additional security.
+
+## Checks
+
+- Backend: run `mvn test` from `backend`. Tests use temporary SQLite databases.
+- Frontend: run `npm run build` and `npm run lint` from `frontend`.
+
+GitHub Actions builds and tests the backend with Java 21 and 25. Sync imports prevent duplicate sample IDs and commit new records and the last-success timestamp together.
 
 ## Architecture
 
