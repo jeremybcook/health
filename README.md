@@ -20,6 +20,16 @@ The project requires JDK 21 or newer, Maven, Node.js 22.12 or newer, npm, and an
 
 Garmin sync is disabled by default and requires an API key and a database migration. The backend binds to loopback by default; it has no application login and should not be exposed to a network without additional security.
 
+## Full Garmin history
+
+Garmin Connect's app and website generally show only about the most recent
+year of weight history. This dashboard can display your full history, but the
+older records must first be obtained through a full data export from Garmin
+and imported into the dashboard's SQLite database. Without that initial
+export and import, the dashboard can show only the measurements already in
+the database. See the [backend guide](backend/README.md) for database and
+import details.
+
 For screenshots and demos, generate a separate database of fictional data as
 described in the [backend guide](backend/README.md#fictional-demo-database).
 
