@@ -16,7 +16,7 @@ public class WeightService {
     private final SyncMetadataRepository syncMetadata;
 
     public WeightService(WeightRepository weights, SyncMetadataRepository syncMetadata) {
-        this.weights = weights;
+        this.weights      = weights;
         this.syncMetadata = syncMetadata;
     }
 

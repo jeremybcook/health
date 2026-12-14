@@ -76,6 +76,37 @@ by default so personal health data is not exposed to the network.
 Run `mvn test` to test against temporary SQLite databases. Tests do not use
 the personal database.
 
+## Fictional demo database
+
+For screenshots and demos, generate 180 days of fictional measurements with
+Python 3. From the repository root:
+
+```powershell
+python .\scripts\create_demo_db.py
+```
+
+This creates `data/demo/health-demo.db`, separate from personal data and ignored
+by Git. It refuses to overwrite an existing file. To regenerate it, first stop
+the application and remove that specific demo database, or choose a new path
+with `--output`.
+
+Stop any running backend first. In a backend terminal started at the repository
+root, use the generated database in read-only mode and explicitly disable web
+sync, even if it is enabled in your normal environment:
+
+```powershell
+Set-Location .\backend
+$dbUri = [System.Uri]::new((Resolve-Path ..\data\demo\health-demo.db).Path).AbsoluteUri
+$env:HEALTH_DB_URL = "jdbc:sqlite:$dbUri`?mode=ro"
+$env:HEALTH_SYNC_ENABLED = "false"
+mvn spring-boot:run
+```
+
+Start the frontend as described in its [guide](../frontend/README.md). These
+environment variables apply to this terminal and its child processes; use a
+separate terminal or reset them when returning to your personal database. Do
+not run the Garmin command-line import against the demo database.
+
 ## Weight API
 
 The read-only API is available at `http://localhost:8080`:
